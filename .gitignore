@@ -1,0 +1,12 @@
+# what you make here
+/series/
+*.state.json
+*.state.new
+*.mp4
+*.part
+
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store

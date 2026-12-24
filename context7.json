@@ -1,0 +1,17 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "AI Short Drama Maker",
+  "description": "Make an AI short drama series from one file: read each episode's script, approve it, and get the finished vertical video, with the same characters in every episode.",
+  "excludeFolders": [
+    "scripts",
+    "tests",
+    ".github"
+  ],
+  "rules": [
+    "Everything goes through python3 drama.py: cost, script N, change N \"note\", film N, status. Python 3.9 or newer, nothing to install.",
+    "Read the key from LOOPLING_API_KEY. Never print it and never write it to a file.",
+    "Run script N first and show the person the whole script. It charges nothing.",
+    "film N --yes charges the person's balance. Run it only on their yes to that episode at the price its script gives.",
+    "Episode N goes on from episode N-1, which has to be filmed or being filmed."
+  ]
+}

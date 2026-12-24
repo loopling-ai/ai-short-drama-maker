@@ -1,0 +1,16 @@
+{
+  "title": "The Understudy",
+  "about": "A vertical drama in English. One small theatre, one night. Warm stage light against cold blue corridors, faces close, voices low. Every episode ends on a line that needs an answer.",
+  "seconds": 60,
+  "aspect_ratio": "9:16",
+  "people": [
+    { "name": "Nora", "who": "26, the understudy. Dark bob, grey rehearsal sweater, then the star's red coat. Watches more than she speaks." },
+    { "name": "Adrian", "who": "45, the director. Short silver beard, black turtleneck. Calm until he isn't." },
+    { "name": "Vivian", "who": "38, the star. Long copper hair, pale silk blouse. Nobody has seen her since noon.", "from": 3 }
+  ],
+  "episodes": [
+    "Ten minutes to curtain, and Vivian's dressing room is empty. Nora finds the red coat over the chair and a note in its pocket: Say every word but the last. Adrian comes in and sees the coat in her hands. He says: Put it on. She does. The curtain goes up.",
+    "Nora plays the whole part without a slip. At the last line she stops. Silence. In row F a man stands up and says the line for her. In the wings Adrian goes white. He whispers: That man died two years ago.",
+    "Nora runs after the man, down the blue corridor. The stage door is still swinging. Outside, in the rain, there is only Vivian, holding his ticket. She says: Now he knows which one of us lied."
+  ]
+}
