@@ -4,27 +4,36 @@
 
 An AI short drama generator for your coding agent, or your terminal. One file holds the series. You read an episode's script, say yes, and get the finished vertical video: every shot, the voices, the score and the edit, with the same characters in every episode.
 
-[Get a key](https://loopling.ai/developers/keys) · [Films made with loopling](https://loopling.ai/community) · [The film API](https://loopling.ai/developers/docs/films)
+[Get a key](https://loopling.ai/developers/keys) · [Films made with loopling](https://loopling.ai/community) · [The film API](https://loopling.ai/developers/docs/films) · [中文](README.zh-CN.md)
 
 ## Make an episode
+
+A key needs one top-up, from $10. Scripts cost nothing.
+
+```bash
+export LOOPLING_API_KEY="lpl_…"
+```
+
+### With your agent
+
+Add the skill to Claude Code, Codex, Cursor or any agent that takes skills, and say: *Make episode 1 of my series.* It shows you the script, and films nothing before your yes.
+
+```bash
+npx skills add loopling-ai/ai-short-drama-maker
+```
+
+### By hand
+
+Python 3.9 or newer, nothing to install.
 
 ```bash
 git clone https://github.com/loopling-ai/ai-short-drama-maker
 cd ai-short-drama-maker
-export LOOPLING_API_KEY="lpl_…"
-```
 
-**With your agent.** Open the folder in Claude Code, Codex or Cursor and say: *Make episode 1 of my series.* [AGENTS.md](AGENTS.md) tells it how, and to wait for your yes before anything is filmed.
-
-**By hand.** One command a step:
-
-```bash
 python3 drama.py script 1    # writes episode 1's script and shows it
 python3 drama.py film 1      # films it, and saves series/01.mp4
 python3 drama.py script 2    # goes on from episode 1, with the same people
 ```
-
-Python 3.9 or newer, nothing to install. A key needs one top-up, from $10. Scripts cost nothing.
 
 ## Your series in one file
 

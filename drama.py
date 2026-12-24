@@ -20,6 +20,7 @@ import json
 import mimetypes
 import os
 import pathlib
+import shlex
 import sys
 import time
 import urllib.error
@@ -220,7 +221,7 @@ class Drama:
 
     def run(self, words: str) -> str:
         """The command as the person would type it."""
-        return "python3 drama.py " + ("" if self.path.name == "series.json" else f"--series {self.path} ") + words
+        return f"python3 {shlex.quote(sys.argv[0])} " + ("" if self.path.name == "series.json" else f"--series {shlex.quote(str(self.path))} ") + words
 
     def wait(self, film: dict, over) -> dict:
         """Read the film until `over(film)`, saying each new thing once."""

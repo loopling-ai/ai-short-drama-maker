@@ -314,6 +314,18 @@ class DramaTest(unittest.TestCase):
         self.run_it("script", "2")
         self.assertEqual([r["person"] for r in self.film_list()[1]["body"]["references"]], ["Vivian"])
 
+    def test_the_next_command_is_said_the_way_this_one_was_typed(self):
+        with mock.patch.object(sys, "argv", ["/home/me/.claude/skills/ai-short-drama-maker/drama.py"]):
+            out = self.run_it("script", "1")[1]
+        self.assertIn("Film it:    python3 /home/me/.claude/skills/ai-short-drama-maker/drama.py film 1", out)
+
+    def test_the_skill_has_the_name_and_the_description_an_agent_finds_it_by(self):
+        head = (ROOT / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
+        fields = dict(line.split(": ", 1) for line in head.strip().splitlines())
+        self.assertEqual(fields["name"], "ai-short-drama-maker")
+        self.assertLessEqual(len(fields["description"]), 1024)
+        self.assertLessEqual(len(fields["compatibility"]), 500)
+
     def test_what_the_series_costs(self):
         code, out, _ = self.run_it("cost")
         self.assertEqual(code, 0)
