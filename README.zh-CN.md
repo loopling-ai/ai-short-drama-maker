@@ -4,6 +4,8 @@
 
 给智能体和终端用的 AI 短剧生成工具。整部剧写在一个文件里：每一集先看剧本，你同意了才拍，拿到的是剪好的竖屏成片，镜头、配音、配乐都在里面，每一集都是同一批人物。
 
+一集 AI 短剧，60 秒 $27，90 秒 $40.50，以上全部包含。
+
 [申请密钥](https://loopling.ai/developers/keys?lang=zh) · [用 loopling 拍的片子](https://loopling.ai/community) · [影片接口文档](https://loopling.ai/developers/docs/films?lang=zh) · [English](README.md)
 
 ## 拍一集

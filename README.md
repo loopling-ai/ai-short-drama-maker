@@ -4,6 +4,8 @@
 
 An AI short drama generator for your coding agent, or your terminal. One file holds the series. You read an episode's script, say yes, and get the finished vertical video: every shot, the voices, the score and the edit, with the same characters in every episode.
 
+An AI short drama episode costs $27 for 60 seconds and $40.50 for 90, all of that included.
+
 [Get a key](https://loopling.ai/developers/keys) · [Films made with loopling](https://loopling.ai/community) · [The film API](https://loopling.ai/developers/docs/films) · [中文](README.zh-CN.md)
 
 ## Make an episode
