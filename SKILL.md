@@ -10,7 +10,7 @@ compatibility: Python 3.9 or newer, internet access, and a loopling API key in L
 `drama.py`, beside this file, makes a series one episode at a time through the loopling film API. Run it from the person's own folder, by its full path: `series.json`, the scripts and the finished episodes are kept where you run it.
 
 1. **Write `series.json`** in their folder, in the form of the one beside this file. Put their own words in it; a script goes in whole, dialogue included. Ask only what you cannot decide: who the people are, and what happens in episode 1.
-2. **Say the price.** `python3 drama.py cost`
+2. **Say the price.** `python3 drama.py cost`. It is at 1080p; `"resolution": "720p"` in `series.json` costs a third less.
 3. **Get the script.** `python3 drama.py script 1` charges nothing. Show them the whole script, from `series/01.script.txt`.
 4. **Pass on their notes.** `python3 drama.py change 1 "their note, in their words"` charges nothing.
 5. **Film only on their yes** to this episode, at the price its script gives. `python3 drama.py film 1 --yes` charges their loopling balance and saves `series/01.mp4`.

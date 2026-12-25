@@ -40,9 +40,10 @@ class Studio:
             return (200, film) if self.keys[key][1] == body else (409, refusal("idempotency_conflict", "This key made another request."))
         if "continues" in body and self.films[body["continues"]]["status"] not in ("making", "delivered"):
             return 409, refusal("film_not_settled", "Its script is not approved.")
+        size = body.get("resolution", "1080p")
         film = {
-            "id": f"film_{len(self.films) + 1:032x}", "status": "queued", "seconds": body["seconds"], "aspect_ratio": body["aspect_ratio"], "changes": [], "charged_usd": None,
-            "price": {"usd": round(body["seconds"] * 0.45, 2)}, "body": body, "reads": 0,
+            "id": f"film_{len(self.films) + 1:032x}", "status": "queued", "seconds": body["seconds"], "aspect_ratio": body["aspect_ratio"], "resolution": size, "changes": [],
+            "charged_usd": None, "price": {"usd": round(body["seconds"] * {"1080p": 0.45, "720p": 0.30}[size], 2)}, "body": body, "reads": 0,
         }
         self.films[film["id"]], self.keys[key] = film, (film["id"], body)
         return 202, film
@@ -181,7 +182,7 @@ class DramaTest(unittest.TestCase):
         code, out, err = self.run_it("script", "1")
         self.assertEqual((code, err), (0, ""))
         self.assertIn("The Understudy, episode 1: Ten Minutes to Curtain", out)
-        self.assertIn("60 s · 9:16 · $27.00", out)
+        self.assertIn("60 s · 9:16 · 1080p · $27.00", out)
         self.assertIn("  1  0:00  Nora opens the door. The chair is empty.", out)
         self.assertIn('Adrian: "Put it on."', out)
         whole = (self.folder / "series" / "01.script.txt").read_text(encoding="utf-8")
@@ -330,12 +331,25 @@ class DramaTest(unittest.TestCase):
         code, out, _ = self.run_it("cost")
         self.assertEqual(code, 0)
         self.assertRegex(out, r"Episode  1     60 s   \$ +27\.00")
-        self.assertRegex(out, r"The series    180 s   \$ +81\.00")
+        self.assertRegex(out, r"The series    180 s   \$ +81\.00   at 1080p")
+
+    def test_a_series_at_720p_is_priced_and_ordered_at_720p(self):
+        self.edit(resolution="720p")
+        self.assertRegex(self.run_it("cost")[1], r"The series    180 s   \$ +54\.00   at 720p")
+        self.assertIn("60 s · 9:16 · 720p · $18.00", self.run_it("script", "1")[1])
+        self.assertEqual(self.film_list()[0]["body"]["resolution"], "720p")
+
+    def test_a_series_that_names_no_size_sends_none(self):  # the request of an older copy of this tool, so its key still holds
+        self.run_it("script", "1")
+        self.assertNotIn("resolution", self.film_list()[0]["body"])
 
     def test_a_mistake_in_the_series_is_named(self):
         for what, words in (
             ({"seconds": 5}, "seconds has to be a whole number from 15 to 900"),
             ({"aspect_ratio": "2:3"}, "aspect_ratio has to be one of"),
+            ({"resolution": "4K"}, "resolution has to be one of 1080p, 720p"),
+            ({"resolution": ["720p"]}, "resolution has to be one of 1080p, 720p"),
+            ({"resolution": "720p", "aspect_ratio": "21:9"}, "21:9 is made at 1080p only"),
             ({"episodes": []}, "has no episodes yet"),
             ({"episodes": "all of it"}, "episodes has to be a list"),
             ({"title": ""}, "title has to be text"),

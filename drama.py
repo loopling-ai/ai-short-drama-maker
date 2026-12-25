@@ -32,7 +32,7 @@ DOCS = "https://loopling.ai/developers/docs/films"
 KEYS = "https://loopling.ai/developers/keys"
 BILLING = "https://loopling.ai/developers/billing"
 
-USD_PER_SECOND = 0.45  # before any volume discount; the API says the exact price of each episode with its script
+USD_PER_SECOND = {"1080p": 0.45, "720p": 0.30}  # before any volume discount; the API says the exact price of each episode with its script
 SHORTEST, LONGEST = 15, 900  # seconds an episode here may run
 FRAMES = ("9:16", "16:9", "21:9", "4:3", "3:4", "1:1")
 POLL_SECONDS = float(os.environ.get("DRAMA_POLL_SECONDS", "20"))
@@ -80,6 +80,11 @@ def load_series(path: pathlib.Path) -> dict:
     frame = raw.get("aspect_ratio", "9:16")
     if frame not in FRAMES:
         raise Stop(f"{path}: aspect_ratio has to be one of {', '.join(FRAMES)}.")
+    size = raw.get("resolution", "1080p")
+    if size not in tuple(USD_PER_SECOND):
+        raise Stop(f"{path}: resolution has to be one of {', '.join(USD_PER_SECOND)}.")
+    if size == "720p" and frame == "21:9":
+        raise Stop(f"{path}: 21:9 is made at 1080p only.")
 
     for field in ("episodes", "people"):
         if not isinstance(raw.get(field, []), list):
@@ -104,7 +109,7 @@ def load_series(path: pathlib.Path) -> dict:
             raise Stop(f"{path}: {name}, from has to be the number of the episode they first appear in.")
         people.append({"name": name, "who": text(each, "who", f"{name}, "), "photo": text(each, "photo", f"{name}, ", needed=False), "from": first})
 
-    return {"title": text(raw, "title", ""), "about": text(raw, "about", "", needed=False), "aspect_ratio": frame, "people": people, "episodes": episodes}
+    return {"title": text(raw, "title", ""), "about": text(raw, "about", "", needed=False), "aspect_ratio": frame, "resolution": size, "people": people, "episodes": episodes}
 
 
 def brief(series: dict, n: int) -> str:
@@ -247,11 +252,11 @@ class Drama:
     # ---- cost
 
     def cost(self) -> None:
-        total = 0
+        total, rate = 0, USD_PER_SECOND[self.series["resolution"]]
         for n, episode in enumerate(self.series["episodes"], 1):
             total += episode["seconds"]
-            print(f"Episode {n:>2}   {episode['seconds']:>4} s   ${episode['seconds'] * USD_PER_SECOND:>9,.2f}")
-        print(f"The series   {total:>4} s   ${total * USD_PER_SECOND:>9,.2f}")
+            print(f"Episode {n:>2}   {episode['seconds']:>4} s   ${episode['seconds'] * rate:>9,.2f}")
+        print(f"The series   {total:>4} s   ${total * rate:>9,.2f}   at {self.series['resolution']}")
 
     # ---- script
 
@@ -279,6 +284,8 @@ class Drama:
             "aspect_ratio": self.series["aspect_ratio"],
             "max_price_usd": 0,  # the script waits to be read, and nothing is charged until `film` approves it
         }
+        if self.series["resolution"] != "1080p":  # unsaid it is 1080p, so an order from before this field keeps its key
+            body["resolution"] = self.series["resolution"]
         if n > 1:
             before = self.film_of(n - 1)
             if not before or before["status"] not in ("making", "delivered"):
@@ -291,7 +298,7 @@ class Drama:
 
     def show(self, n: int, film: dict) -> None:
         script, price = film["script"], (film.get("price") or {}).get("usd")
-        top = [f"{self.series['title']}, episode {n}: {script['title']}", f"{film['seconds']} s · {film['aspect_ratio']}" + (f" · ${price:,.2f}" if price is not None else ""), "", script.get("idea") or "", ""]
+        top = [f"{self.series['title']}, episode {n}: {script['title']}", f"{film['seconds']} s · {film['aspect_ratio']}" + (f" · {film['resolution']}" if film.get("resolution") else "") + (f" · ${price:,.2f}" if price is not None else ""), "", script.get("idea") or "", ""]
         short, whole, at = [], [], 0
         for shot in script["shots"]:
             stamp = f"{shot['n']:>3}  {int(at) // 60}:{int(at) % 60:02d}  "

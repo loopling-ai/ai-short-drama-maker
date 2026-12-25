@@ -4,7 +4,7 @@
 
 An AI short drama generator for your coding agent, or your terminal. One file holds the series. You read an episode's script, say yes, and get the finished vertical video: every shot, the voices, the score and the edit, with the same characters in every episode.
 
-An AI short drama episode costs $27 for 60 seconds and $40.50 for 90, all of that included.
+An AI short drama episode of 60 seconds costs $18 at 720p or $27 at 1080p, all of that included. One of 90 seconds is $27 or $40.50.
 
 [Get a key](https://loopling.ai/developers/keys) · [Films made with loopling](https://loopling.ai/community) · [The film API](https://loopling.ai/developers/docs/films) · [中文](README.zh-CN.md)
 
@@ -62,6 +62,7 @@ python3 drama.py script 2    # goes on from episode 1, with the same people
 - **`people`**: a name and who they are. Add a `photo`, a file beside `series.json` or an `https://` address, to give someone a face. `from` is the episode they first appear in.
 - **`about`**: the world, the look, the language, whatever is true of every episode.
 - **`seconds`**: 15 to 900 for each episode. One episode can have its own: `{ "story": "…", "seconds": 90 }`.
+- **`resolution`**: `1080p` when you leave it out. `720p` costs a third less.
 
 ## Read the script first
 
@@ -69,7 +70,7 @@ python3 drama.py script 2    # goes on from episode 1, with the same people
 
 ```text
 The Understudy, episode 1: Ten Minutes to Curtain
-60 s · 9:16 · $27.00
+60 s · 9:16 · 1080p · $27.00
 
 The star is gone, and Nora has ten minutes to become her.
 
@@ -93,14 +94,18 @@ When you film it, you get the script you read. If it changed in between, nothing
 
 ## What an AI short drama episode costs
 
-$0.45 a second of finished episode: script, shots, voices, score and edit.
+$0.30 a second of finished episode at 720p, $0.45 at 1080p: script, shots, voices, score and edit.
 
 | One episode | Price | 10 episodes | 30 episodes | 60 episodes |
 | --- | ---: | ---: | ---: | ---: |
-| 60 seconds | $27 | $270 | $810 | $1,620 |
-| 90 seconds | $40.50 | $405 | $1,215 | $2,430 |
-| 2 minutes | $54 | $540 | $1,620 | $3,240 |
-| 3 minutes | $81 | $810 | $2,430 | $4,860 |
+| 60 seconds, 720p | $18 | $180 | $540 | $1,080 |
+| 60 seconds, 1080p | $27 | $270 | $810 | $1,620 |
+| 90 seconds, 720p | $27 | $270 | $810 | $1,620 |
+| 90 seconds, 1080p | $40.50 | $405 | $1,215 | $2,430 |
+| 2 minutes, 720p | $36 | $360 | $1,080 | $2,160 |
+| 2 minutes, 1080p | $54 | $540 | $1,620 | $3,240 |
+| 3 minutes, 720p | $54 | $540 | $1,620 | $3,240 |
+| 3 minutes, 1080p | $81 | $810 | $2,430 | $4,860 |
 
 A script you turn down costs nothing, and neither does an episode that fails. `python3 drama.py cost` adds up your own series. From $1,000 of top-ups in 30 days an episode is 5% less, from $5,000 it is 10% less: [volume pricing](https://loopling.ai/developers/docs/films#sec-volume).
 
@@ -116,11 +121,11 @@ Yes. Put the whole script in the episode, dialogue included. Everything the stud
 
 ### Can I change an episode after it is filmed?
 
-Yes. The cut, captions, music and voices change at no charge. A shot filmed again is $0.45 a second, priced before it is made. [Ask for changes](https://loopling.ai/developers/docs/films#sec-changes).
+Yes. The cut, captions, music and voices change at no charge. A shot filmed again is paid by the second, priced before it is made. [Ask for changes](https://loopling.ai/developers/docs/films#sec-changes).
 
 ### How long can an episode be, and in what shape?
 
-15 seconds to 15 minutes, at 1080p. Vertical, `9:16`, unless you say otherwise; also `16:9`, `21:9`, `4:3`, `3:4` and `1:1`.
+15 seconds to 15 minutes, at 720p or 1080p. Vertical, `9:16`, unless you say otherwise; also `16:9`, `4:3`, `3:4` and `1:1`, and `21:9` at 1080p.
 
 ### Do I get the single shots too?
 
