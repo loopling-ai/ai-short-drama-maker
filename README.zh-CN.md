@@ -89,13 +89,13 @@ python3 drama.py change 1 "先让她看到纸条，再看到大衣"
 | 3 分钟，720p | $54 | $540 | $1,620 | $3,240 |
 | 3 分钟，1080p | $81 | $810 | $2,430 | $4,860 |
 
-不拍的剧本不收钱，没拍成的也不收钱。`python3 drama.py cost` 会算出你整部剧的价格。30 天内充值满 $1,000，每集便宜 5%；满 $5,000，便宜 10%：[批量价](https://loopling.ai/developers/docs/films?lang=zh#sec-volume)。
+不拍的剧本不收钱，没拍成的也不收钱。`python3 drama.py cost` 会算出你整部剧的价格。30 天内充值满 $1,000，每集便宜 5%；满 $5,000，便宜 10%：[批量价](https://loopling.ai/developers/docs/films?lang=zh#sec-volume)。整季怎么算（英文）：[AI short drama cost per episode](https://loopling.ai/guides/ai-short-drama-cost)。
 
 ## 常见问题
 
 ### 怎么让每一集的人物都一样？
 
-每一集都接着上一集拍。上一集的人物、场景、画风、声音和成片会一起交给下一集，照着来。在接口里就是一个字段：[`continues`](https://loopling.ai/developers/docs/films?lang=zh#sec-continues)。
+每一集都接着上一集拍。上一集的人物、场景、画风、声音和成片会一起交给下一集，照着来。在接口里就是一个字段：[`continues`](https://loopling.ai/developers/docs/films?lang=zh#sec-continues)。不写代码也能拍（英文）：[AI short drama maker](https://loopling.ai/guides/ai-short-drama-maker)。
 
 ### 能用我自己的剧本吗？
 

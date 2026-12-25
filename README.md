@@ -107,13 +107,13 @@ $0.30 a second of finished episode at 720p, $0.45 at 1080p: script, shots, voice
 | 3 minutes, 720p | $54 | $540 | $1,620 | $3,240 |
 | 3 minutes, 1080p | $81 | $810 | $2,430 | $4,860 |
 
-A script you turn down costs nothing, and neither does an episode that fails. `python3 drama.py cost` adds up your own series. From $1,000 of top-ups in 30 days an episode is 5% less, from $5,000 it is 10% less: [volume pricing](https://loopling.ai/developers/docs/films#sec-volume).
+A script you turn down costs nothing, and neither does an episode that fails. `python3 drama.py cost` adds up your own series. From $1,000 of top-ups in 30 days an episode is 5% less, from $5,000 it is 10% less: [volume pricing](https://loopling.ai/developers/docs/films#sec-volume). A whole season, worked through: [AI short drama cost per episode](https://loopling.ai/guides/ai-short-drama-cost).
 
 ## Questions
 
 ### How do the characters stay the same in every episode?
 
-Each episode goes on from the one before it. The studio is handed that episode's people, places, look, sound and finished cut, and keeps to them. In the API it is one field, [`continues`](https://loopling.ai/developers/docs/films#sec-continues).
+Each episode goes on from the one before it. The studio is handed that episode's people, places, look, sound and finished cut, and keeps to them. In the API it is one field, [`continues`](https://loopling.ai/developers/docs/films#sec-continues). Without code: [AI short drama maker: the same faces, every episode](https://loopling.ai/guides/ai-short-drama-maker).
 
 ### Can I use my own script?
 
