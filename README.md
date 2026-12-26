@@ -137,6 +137,6 @@ Run it again. It picks up where it stood, and nothing is made or charged twice.
 
 ## One film, or single clips
 
-One film from one brief: [ai-film-generator-api](https://github.com/loopling-ai/ai-film-generator-api). Single clips by the second, on the same key: [seedance-api](https://github.com/loopling-ai/seedance-api).
+One film from your script or a brief: [ai-film-generator-api](https://github.com/loopling-ai/ai-film-generator-api). Single clips by the second, on the same key: [seedance-api](https://github.com/loopling-ai/seedance-api).
 
 MIT license.
