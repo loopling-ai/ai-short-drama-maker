@@ -109,7 +109,7 @@ $0.30 a second of finished episode at 720p, $0.45 at 1080p: script, shots, voice
 | 3 minutes, 720p | $54 | $540 | $1,620 | $3,240 |
 | 3 minutes, 1080p | $81 | $810 | $2,430 | $4,860 |
 
-A script you turn down costs nothing, and neither does an episode that fails. `python3 drama.py cost` adds up your own series. From $1,000 of top-ups in 30 days an episode is 5% less, from $5,000 it is 10% less: [volume pricing](https://loopling.ai/developers/docs/films#sec-volume). A whole season, worked through: [AI short drama cost per episode](https://loopling.ai/guides/ai-short-drama-cost).
+A script you turn down costs nothing, and neither does an episode that fails. `python3 drama.py cost` adds up your own series. A whole season, worked through: [AI short drama cost per episode](https://loopling.ai/guides/ai-short-drama-cost).
 
 ## Questions
 
