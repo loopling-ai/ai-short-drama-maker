@@ -24,6 +24,8 @@ Add the skill to Claude Code, Codex, Cursor or any agent that takes skills, and 
 npx skills add loopling-ai/ai-short-drama-maker
 ```
 
+No key? Add [loopling's MCP server](https://github.com/loopling-ai/video-generation-mcp) to Claude, Claude Code, Codex or Cursor, sign in, and ask for an episode in the chat. The next one can go on from it, with the same people.
+
 ### By hand
 
 Python 3.9 or newer, nothing to install.
