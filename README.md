@@ -113,6 +113,10 @@ A script you turn down costs nothing, and neither does an episode that fails. `p
 
 ## Questions
 
+### Is there an API that makes short drama episodes from a script?
+
+Yes. Send the script to [`POST /v1/films`](https://loopling.ai/developers/docs/films), and one finished episode comes back: its shots, voices, score and edit in one file. An episode of 60 seconds costs $18 at 720p or $27 at 1080p.
+
 ### How do the characters stay the same in every episode?
 
 Each episode goes on from the one before it. The studio is handed that episode's people, places, look, sound and finished cut, and keeps to them. In the API it is one field, [`continues`](https://loopling.ai/developers/docs/films#sec-continues). Without code: [AI short drama maker: the same faces, every episode](https://loopling.ai/guides/ai-short-drama-maker).

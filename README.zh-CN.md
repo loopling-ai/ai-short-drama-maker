@@ -93,6 +93,10 @@ python3 drama.py change 1 "先让她看到纸条，再看到大衣"
 
 ## 常见问题
 
+### 有没有 API 能把剧本拍成短剧？
+
+有。把剧本发给 [`POST /v1/films`](https://loopling.ai/developers/docs/films?lang=zh)，拿到的是一整集成片：镜头、配音、配乐和剪辑都在一个文件里。60 秒一集，720p 是 $18，1080p 是 $27。
+
 ### 怎么让每一集的人物都一样？
 
 每一集都接着上一集拍。上一集的人物、场景、画风、声音和成片会一起交给下一集，照着来。在接口里就是一个字段：[`continues`](https://loopling.ai/developers/docs/films?lang=zh#sec-continues)。不写代码也能拍（英文）：[AI short drama maker](https://loopling.ai/guides/ai-short-drama-maker)。
