@@ -2,7 +2,7 @@
 
 **You write the series. It comes back as finished episodes.**
 
-An AI short drama generator for your coding agent, or your terminal. One file holds the series. You read an episode's script, say yes, and get the finished vertical video: every shot, the voices, the score and the edit, with the same characters in every episode.
+An AI short drama maker for your coding agent, or your terminal. One file holds the series. You read an episode's script, say yes, and get the finished vertical video: every shot, the voices, the score and the edit, with the same characters in every episode.
 
 An AI short drama episode of 60 seconds costs $18 at 720p or $27 at 1080p, all of that included. One of 90 seconds is $27 or $40.50.
 
