@@ -2,7 +2,7 @@
 
 **You write the series. It comes back as finished episodes.**
 
-An AI short drama maker for your coding agent, or your terminal. One file holds the series. You read an episode's script, say yes, and get the finished vertical video: every shot, the voices, the score and the edit, with the same characters in every episode.
+An AI short drama and microdrama maker for your coding agent, or your terminal. One file holds the series. You read an episode's script, say yes, and get the finished vertical video: every shot, the voices, the score and the edit, with the same characters in every episode.
 
 An AI short drama episode of 60 seconds costs $18 at 720p or $27 at 1080p, all of that included. One of 90 seconds is $27 or $40.50.
 
@@ -112,6 +112,10 @@ $0.30 a second of finished episode at 720p, $0.45 at 1080p: script, shots, voice
 A script you turn down costs nothing, and neither does an episode that fails. `python3 drama.py cost` adds up your own series. A whole season, worked through: [AI short drama cost per episode](https://loopling.ai/guides/ai-short-drama-cost).
 
 ## Questions
+
+### What does an AI microdrama cost to make?
+
+$27 at 720p or $40.50 at 1080p for a 90-second vertical drama episode, and $1,620 or $2,430 for a season of sixty. What AI studios ask, and what the same series costs filmed with actors: [microdrama production cost](https://loopling.ai/guides/microdrama-production-cost).
 
 ### Is there an API that makes short drama episodes from a script?
 
