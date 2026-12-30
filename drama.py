@@ -32,7 +32,7 @@ DOCS = "https://loopling.ai/developers/docs/films"
 KEYS = "https://loopling.ai/developers/keys"
 BILLING = "https://loopling.ai/developers/billing"
 
-USD_PER_SECOND = {"1080p": 0.45, "720p": 0.30}  # before any volume discount; the API says the exact price of each episode with its script
+USD_PER_SECOND = {"1080p": 0.45, "720p": 0.30}  # the API says the exact price of each episode with its script
 SHORTEST, LONGEST = 15, 900  # seconds an episode here may run
 FRAMES = ("9:16", "16:9", "21:9", "4:3", "3:4", "1:1")
 POLL_SECONDS = float(os.environ.get("DRAMA_POLL_SECONDS", "20"))
