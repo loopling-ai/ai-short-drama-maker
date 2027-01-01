@@ -31,10 +31,24 @@ npx skills add loopling-ai/ai-short-drama-maker
 ```bash
 git clone https://github.com/loopling-ai/ai-short-drama-maker
 cd ai-short-drama-maker
+```
 
-python3 drama.py script 1    # 写第一集的剧本，给你看
-python3 drama.py film 1      # 开拍，成片存为 series/01.mp4
-python3 drama.py script 2    # 接着第一集写第二集，人物不变
+写第一集的剧本，给你看：
+
+```bash
+python3 drama.py script 1
+```
+
+开拍，成片存为 `series/01.mp4`：
+
+```bash
+python3 drama.py film 1
+```
+
+接着第一集写第二集，人物不变：
+
+```bash
+python3 drama.py script 2
 ```
 
 ## 整部剧写在一个文件里

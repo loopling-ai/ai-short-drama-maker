@@ -33,10 +33,24 @@ Python 3.9 or newer, nothing to install.
 ```bash
 git clone https://github.com/loopling-ai/ai-short-drama-maker
 cd ai-short-drama-maker
+```
 
-python3 drama.py script 1    # writes episode 1's script and shows it
-python3 drama.py film 1      # films it, and saves series/01.mp4
-python3 drama.py script 2    # goes on from episode 1, with the same people
+Write episode 1's script, and read it:
+
+```bash
+python3 drama.py script 1
+```
+
+Film it, and save it as `series/01.mp4`:
+
+```bash
+python3 drama.py film 1
+```
+
+Go on from episode 1, with the same people:
+
+```bash
+python3 drama.py script 2
 ```
 
 ## Your series in one file
